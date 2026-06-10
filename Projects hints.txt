@@ -1,0 +1,172 @@
+1. Drift Severity
+What it shows
+Drift Severity = 13.61
+What it means
+
+This is an overall score representing how much the current data differs from the historical data.
+
+Why it is useful
+Gives a quick overview of dataset changes.
+Helps identify whether incoming data is stable or drifting.
+In our project
+
+If drift severity increases, the reliability of models trained on old data may decrease.
+---------------------------------------------------------------------------------------------------
+2. Anomalies Detected
+What it shows
+Anomalies = 106
+What it means
+
+The system uses Isolation Forest to identify unusual records that are different from normal patterns.
+
+Why it is useful
+Detects suspicious or abnormal data.
+Helps identify data quality issues.
+In our project
+
+Anomalies indicate that some incoming records may not follow historical trends.
+---------------------------------------------------------------------------------------------------
+3. Health Score
+What it shows
+Health Score = 57.15
+What it means
+
+A combined score representing the overall health and stability of the incoming data.
+
+Why it is useful
+Easy way to understand system condition.
+Helps decision-makers quickly assess risk.
+Categories
+80-100 → Excellent
+60-79  → Good
+40-59  → Poor
+0-39   → Critical
+In our project
+
+Lower scores indicate higher risk of model degradation.
+----------------------------------------------------------------------------------------------------
+4. PSI Score
+What it shows
+PSI = 1.462
+What it means
+
+Population Stability Index measures distribution changes between historical and current data.
+
+Why it is useful
+Industry-standard drift detection metric.
+Quantifies how much data has changed.
+Interpretation
+PSI < 0.10     Stable
+0.10 - 0.25    Moderate Drift
+> 0.25         Significant Drift
+In our project
+
+High PSI indicates that the model may no longer be seeing the same type of data it was originally trained on.
+-------------------------------------------------------------------------------------------------------------------
+5. Feature Drift Analysis
+What it shows
+Feature	Drift %	Status
+Monthly Charges	28.36	High
+Tenure Months	23.50	High
+What it means
+
+Displays drift percentage for each feature.
+
+Why it is useful
+Identifies exactly which columns are changing.
+Helps locate the source of drift.
+In our project
+
+Allows users to focus on problematic features instead of analyzing the entire dataset.
+-------------------------------------------------------------------------------------------------------------------
+6. Drift Visualization
+What it shows
+
+Bar chart of drift percentages.
+
+Why it is useful
+Makes drift easy to understand visually.
+Helps compare feature behavior quickly.
+In our project
+
+Provides an intuitive way to identify high-drift features.
+--------------------------------------------------------------------------------------------------------------------
+7. Top Drifted Features
+What it shows
+1. Monthly Charges
+2. Tenure Months
+What it means
+
+Features that changed the most.
+
+Why it is useful
+
+These features require immediate attention because they contribute most to drift.
+-------------------------------------------------------------------------------------------------------------------
+8. Top Stable Features
+What it shows
+1. CLTV
+2. Churn Score
+What it means
+
+Features with minimal changes.
+
+Why it is useful
+
+Shows which parts of the dataset remain reliable.
+----------------------------------------------------------------------------------------------------------------------
+9. KS Statistic
+What it shows
+KS Statistic = 0.2449
+What it means
+
+Measures the difference between historical and current data distributions.
+
+Why it is useful
+
+Provides statistical validation of drift.
+
+In our project
+
+Confirms whether observed changes are meaningful.
+------------------------------------------------------------------------------------------------------------
+10. P-Value
+What it shows
+P Value = 0.0
+What it means
+
+Indicates whether the detected difference is statistically significant.
+
+Interpretation
+P > 0.05 → No Significant Drift
+P < 0.05 → Significant Drift
+In our project
+
+Helps verify drift mathematically.
+------------------------------------------------------------------------------------------------------------------
+11. Recommendation Engine
+What it shows
+Retraining Recommended
+What it means
+
+The system automatically decides whether the model environment remains stable.
+
+Why it is useful
+
+Users do not need to manually analyze metrics.
+
+In our project
+
+Converts technical metrics into actionable decisions.
+---------------------------------------------------------------------------------------------------------------------
+12. Download Reports
+Available Reports
+CSV Report
+PDF Report
+Why it is useful
+
+Allows organizations to store, share, and review analysis results.
+----------------------------------------------------------------------------------------------------------------------
+Simple Viva Explanation (1 Minute)
+
+"The dashboard compares historical and current datasets to identify data drift. It calculates drift severity, PSI score, KS statistics, anomaly count, and model health score. The system also highlights the most drifted and stable features and automatically generates retraining recommendations. Finally, users can download reports for documentation and monitoring purposes."
